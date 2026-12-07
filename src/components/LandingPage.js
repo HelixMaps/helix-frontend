@@ -41,7 +41,7 @@ function CanvasPreview() {
               V
             </div>
             <div className="w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-[9px] text-cyan-300 font-medium">
-              A
+              N
             </div>
           </div>
         </div>
