@@ -1,21 +1,29 @@
+import { LAST_MODIFIED, SITE_URL } from "@/config/seo";
+
 export default function sitemap() {
   return [
     {
-      url: "https://helixmaps.vercel.app",
-      lastModified: new Date(),
-      changeFrequency: "daily",
+      url: `${SITE_URL}/`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: "https://helixmaps.vercel.app/sign-in",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
+      url: `${SITE_URL}/mindmap-builder`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
-      url: "https://helixmaps.vercel.app/sign-up",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
+      url: `${SITE_URL}/roadmap-builder`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/3d-architecture-canvas`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "weekly",
       priority: 0.8,
     },
   ];

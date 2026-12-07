@@ -1,10 +1,13 @@
+import { SITE_URL } from "@/config/seo";
+
 export default function robots() {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/dashboard",
+      disallow: ["/dashboard", "/sign-in", "/sign-up", "/api/"],
     },
-    sitemap: "https://helixmaps.vercel.app/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }
