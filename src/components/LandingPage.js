@@ -218,24 +218,23 @@ export default function LandingPage() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
               </span>
-              Helix Maps v1.0 — 2D & 3D Spatial Workspace
+              Helix v1.0 is now live
             </div>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-[64px] font-medium tracking-tight leading-[1.06] text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-400 mb-6">
-              The Mind Map &{" "}
+            <h1 className="text-5xl sm:text-6xl lg:text-[68px] font-medium tracking-tight leading-[1.06] text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-400 mb-6">
+              The canvas for the <br className="hidden sm:block" />
               <span className="bg-gradient-to-r from-white via-emerald-100 to-zinc-400 bg-clip-text text-transparent">
-                Roadmap Builder
-              </span>{" "}
-              for complex minds.
+                complex mind.
+              </span>
             </h1>
 
             <p className="max-w-xl text-base sm:text-lg font-normal leading-relaxed text-zinc-400 mb-10">
-              Untangle your thoughts with Helix Maps. Build interactive mind
-              maps, product roadmaps, and 3D system architecture diagrams on a
-              frictionless, infinite spatial canvas.
+              Untangle your thoughts. Helix provides a frictionless, infinite
+              spatial workspace to visually architect ideas, systems, and
+              workflows.
             </p>
 
-            <HeroAuthActions primaryLabel="Try Mind Map Builder Free" />
+            <HeroAuthActions primaryLabel="Try for Free" />
           </div>
 
           <div className="lg:col-span-5">
