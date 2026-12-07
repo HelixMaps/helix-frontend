@@ -37,12 +37,28 @@ function CanvasPreview() {
             product-roadmap-mindmap.hlx
           </div>
           <div className="flex -space-x-1.5">
-            <div className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-[9px] text-emerald-300 font-medium">
-              V
-            </div>
-            <div className="w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-[9px] text-cyan-300 font-medium">
-              N
-            </div>
+            {[
+              {
+                label: "V",
+                classes:
+                  "bg-emerald-500/20 border-emerald-400/50 text-emerald-300",
+              },
+              {
+                label: "S",
+                classes: "bg-cyan-500/20 border-cyan-400/50 text-cyan-300",
+              },
+              {
+                label: "H",
+                classes: "bg-violet-500/20 border-violet-400/50 text-violet-300",
+              },
+            ].map((avatar) => (
+              <div
+                key={avatar.label}
+                className={`w-5 h-5 rounded-full border flex items-center justify-center text-[9px] font-medium ${avatar.classes}`}
+              >
+                {avatar.label}
+              </div>
+            ))}
           </div>
         </div>
 
