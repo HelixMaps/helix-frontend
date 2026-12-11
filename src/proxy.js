@@ -1,30 +1,59 @@
+import { NextResponse } from "next/server";
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
 /**
+ * Public SEO/marketing and crawler endpoints must bypass clerkMiddleware so
+ * Clerk's dev-browser handshake never issues a 307 redirect to
+ * *.clerk.accounts.dev (which serves `X-Robots-Tag: noindex, nofollow`).
+ * Client-side <ClerkProvider> still hydrates auth state on these pages.
+ */
+const isSeoPublicPage = createRouteMatcher([
+  "/",
+  "/mindmap-builder(.*)",
+  "/roadmap-builder(.*)",
+  "/3d-architecture-canvas(.*)",
+  "/opengraph-image(.*)",
+  "/manifest.webmanifest",
+  "/sitemap.xml",
+  "/robots.txt",
+]);
+
+/**
  * Public routes — no auth required.
- * / and /dashboard are accessible without signing in.
+ * /dashboard and /share are accessible without signing in.
  * Everything else is protected by default.
  */
 const isPublicRoute = createRouteMatcher([
-  "/",                          // landing page
-  "/mindmap-builder(.*)",       // SEO landing page: mind map builder
-  "/roadmap-builder(.*)",       // SEO landing page: roadmap builder
-  "/3d-architecture-canvas(.*)",// SEO landing page: 3D canvas
-  "/dashboard(.*)",             // workspace (guest access allowed)
-  "/share(.*)",                 // public shared mind maps
-  "/sign-in(.*)",               // clerk sign-in
-  "/sign-up(.*)",               // clerk sign-up
-  "/sitemap.xml",               // sitemap
-  "/robots.txt",                // robots.txt
-  "/opengraph-image(.*)",       // social preview image
-  "/manifest.webmanifest",      // web app manifest
+  "/",
+  "/mindmap-builder(.*)",
+  "/roadmap-builder(.*)",
+  "/3d-architecture-canvas(.*)",
+  "/dashboard(.*)",
+  "/share(.*)",
+  "/sign-in(.*)",
+  "/sign-up(.*)",
+  "/sitemap.xml",
+  "/robots.txt",
+  "/opengraph-image(.*)",
+  "/manifest.webmanifest",
 ]);
 
-export default clerkMiddleware(async (auth, request) => {
+const clerkHandler = clerkMiddleware(async (auth, request) => {
   if (!isPublicRoute(request)) {
     await auth.protect();
   }
 });
+
+export default function proxy(request, event) {
+  if (
+    isSeoPublicPage(request) &&
+    !request.nextUrl.searchParams.has("__clerk_handshake")
+  ) {
+    return NextResponse.next();
+  }
+
+  return clerkHandler(request, event);
+}
 
 export const config = {
   matcher: [
